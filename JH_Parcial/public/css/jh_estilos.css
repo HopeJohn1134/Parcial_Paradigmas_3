@@ -1,0 +1,295 @@
+
+:root {
+    --jh-primary: #FF6B35;    /* Naranja vibrante (Acción) */
+    --jh-secondary: #2C3E50;  /* Azul oscuro (Textos/Header) */
+    --jh-accent: #F7C548;     /* Amarillo (Destacados) */
+    --jh-bg: #F9F9F9;         /* Fondo gris muy claro */
+    --jh-white: #FFFFFF;
+    --jh-text: #333333;
+    --jh-gray: #E0E0E0;
+    --jh-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    --jh-font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--jh-font-main);
+    background-color: var(--jh-bg);
+    color: var(--jh-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.jh-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.jh-header {
+    background-color: var(--jh-secondary);
+    color: var(--jh-white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--jh-shadow);
+}
+
+.jh-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* para responsive */
+}
+
+.jh-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--jh-accent);
+    text-decoration: none;
+}
+
+.jh-nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.jh-nav-menu a {
+    color: var(--jh-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.jh-nav-menu a:hover {
+    color: var(--jh-primary);
+}
+
+/*indicador del carrito*/
+.jh-badge {
+    background-color: var(--jh-primary);
+    color: var(--jh-white);
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    margin-left: 5px;
+}
+
+/* hamburguesa */
+.jh-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--jh-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* un intento del grid*/
+.jh-menu-section {
+    padding: 2rem 0;
+}
+
+.jh-menu-section h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--jh-secondary);
+}
+
+.jh-product-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 20px;
+}
+
+.jh-product-card {
+    background: var(--jh-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--jh-shadow);
+    transition: transform 0.3s ease; 
+}
+
+.jh-product-card:hover {
+    transform: translateY(-5px);
+}
+
+.jh-card-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.jh-card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jh-category-tag {
+    font-size: 0.85rem;
+    color: var(--jh-primary);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.jh-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.jh-price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--jh-secondary);
+}
+
+.jh-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.jh-btn-primary {
+    background-color: var(--jh-primary);
+    color: var(--jh-white);
+}
+
+.jh-btn-primary:hover {
+    background-color: #e05e2b;
+}
+
+.jh-footer {
+    margin-top: auto;
+    background-color: var(--jh-secondary);
+    color: var(--jh-gray);
+    text-align: center;
+    padding: 1rem 0;
+}
+
+@media (min-width: 768px) {
+    .jh-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .jh-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .jh-container {
+        width: 85%;
+    }
+}
+
+
+@media (max-width: 767px) {
+    .jh-menu-toggle {
+        display: block;
+    }
+    
+    .jh-nav-menu {
+        display: none;
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .jh-nav-menu.active {
+        display: block; 
+    }
+    
+    .jh-nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+.jh-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap; /* Importante para móviles */
+    margin-bottom: 2rem;
+}
+
+/* Estilos Genéricos de Formularios (Login, Registro, Checkout) */
+.jh-auth-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: var(--jh-white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: var(--jh-shadow);
+}
+
+.jh-form-group {
+    margin-bottom: 1rem;
+}
+
+.jh-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--jh-secondary);
+    font-weight: 500;
+}
+
+.jh-form-group input,
+.jh-form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--jh-gray);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.jh-form-group input:focus {
+    outline: none;
+    border-color: var(--jh-primary);
+    box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+}
+
+.jh-alert {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.jh-alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.jh-text-center {
+    text-align: center;
+}
+
+.jh-link {
+    color: var(--jh-primary);
+    text-decoration: none;
+}
+
+.jh-link:hover {
+    text-decoration: underline;
+}
